@@ -10,7 +10,6 @@ The project is at Milestone 1. The starter prints the project name and a status 
 
 - `src/bikeshop/` contains the Java entry point.
 - `test/` is reserved for tests as the repair workflow is built.
-- `docs/` contains the project report and startup evidence.
 
 ## Run the starter
 
