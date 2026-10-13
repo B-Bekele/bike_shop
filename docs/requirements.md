@@ -1,0 +1,94 @@
+# Project requirements
+
+The project covers the repair workflow at one bike shop. Milestone 2 puts ticket lookup by ID into the app so it can be tested before the rest of the workflow is built.
+
+## Functional requirements
+
+### FR-01 Create a repair ticket
+
+- Reason: The front desk needs a record for each check-in.
+- Input: Enter an unused positive ticket ID, a bike tag, an issue, a drop-off date, a service category, and a priority.
+- Expected result: The ticket is available with those details and starts in Waiting.
+- Verification: Check in a bike and look up its record. Try the same ticket ID again and verify that the original survives.
+- Status: Planned
+
+### FR-02 Update a ticket’s status
+
+- Reason: Staff need to know whether the bike is ready for pickup.
+- Input: Use an existing ticket ID and the next valid status.
+- Expected result: The ticket advances from Waiting to In progress to Ready for pickup to Picked up.
+- Verification: Run all three transitions and verify that each new status is shown on lookup.
+- Status: Planned
+
+### FR-03 Find a repair ticket
+
+- Reason: The front desk needs to answer status questions during customer calls.
+- Input: Enter a positive ticket ID or a bike tag.
+- Expected result: ID lookup returns the matching ticket or reports no match. Tag lookup will show all tickets with that tag.
+- Verification: Check a hit and a miss for each search mode. T-01 through T-07 cover ID lookup.
+- Status: ID lookup verified. tag lookup planned
+
+### FR-04 Sort open and completed tickets by drop-off date
+
+- Reason: The shop needs to see older work first.
+- Input: Start with a list that includes different dates and at least two tickets with the same date.
+- Expected result: The view shows oldest dates first, with smaller ticket IDs first for ties.
+- Verification: Compare the view of three tickets with a known expected order.
+- Status: Planned
+
+### FR-05 Take the next routine repair
+
+- Reason: Routine jobs should keep their intake order.
+- Input: Check in two routine repairs while no urgent work is waiting.
+- Expected result: The first routine ticket is offered first, followed by the second.
+- Verification: Take the next repair twice and check the returned IDs.
+- Status: Planned
+
+### FR-06 Take urgent repairs before routine work
+
+- Reason: Urgent repairs need to be surfaced while preserving order for ties.
+- Input: Check in a routine repair and then two urgent repairs.
+- Expected result: The two urgent tickets are offered in intake order, followed by the routine ticket.
+- Verification: Take the next repair three times and check the returned IDs.
+- Status: Planned
+
+## Quality and technical requirements
+
+### QR-01 Reject invalid lookup inputs
+
+- Reason: A typo should have a clear outcome for staff.
+- Input: Pass a missing collection or a ticket ID below 1 to the lookup, or type a nonnumeric ID at the console.
+- Expected result: The lookup rejects the invalid argument. The console shows a short explanation for an invalid ID.
+- Verification: Run T-08 and T-09 and try a nonnumeric console argument.
+- Status: Verified for ID lookup
+
+### QR-02 Keep baseline lookup work proportional to the number of tickets
+
+- Reason: Later versions need a fair baseline for comparison.
+- Input: Search a list of n valid tickets for an ID that is absent.
+- Expected result: The scan compares at most n ticket IDs and uses constant auxiliary space.
+- Verification: Trace the loop and count comparisons for the target positions in the performance plan.
+- Status: Analyzed. experiment planned
+
+### QR-03 Run on the course Java environment
+
+- Reason: The instructor needs to be able to build and run the project.
+- Input: Use JDK 17 and the JUnit 5 console launcher.
+- Expected result: The sources compile and the app and automated tests execute.
+- Verification: Use the compile, launch, and test commands in the README.
+- Status: Verified on JDK 17
+
+### QR-04 Make console results easy to read
+
+- Reason: The front desk should be able to answer a status question from the output.
+- Input: Run one lookup for an existing ID and one for a missing ID.
+- Expected result: A hit displays the ID, bike tag, issue, and status. A miss names the requested ID.
+- Verification: Compare both console results with the expected output fields.
+- Status: Verified for ID lookup
+
+## Assumptions and constraints
+
+- One shop uses a console app with fictional ticket data. The baseline demonstration uses three records stored in memory. The later performance plan uses 25 to 5,000 generated tickets.
+- Ticket IDs are positive integers and unique. The search receives a list of non-null tickets. The full check-in workflow will enforce uniqueness when tickets are created.
+- The project uses JDK 17 and JUnit 5 with the JUnit Platform Console Standalone 1.11.4 launcher. The starter can be built directly with javac.
+- The project keeps the one-shop scope from Milestone 1. Account login, payments, text notifications, external services, and customer contact details are outside that scope.
