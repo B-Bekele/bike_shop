@@ -10,7 +10,7 @@ The project covers the repair workflow at one bike shop. Milestone 2 puts ticket
 - Input: Enter an unused positive ticket ID, a bike tag, an issue, a drop-off date, a service category, and a priority.
 - Expected result: The ticket is available with those details and starts in Waiting.
 - Verification: Check in a bike and look up its record. Try the same ticket ID again and verify that the original survives.
-- Status: Planned
+- Status: Verified with sample tickets
 
 ### FR-02 Update a ticket’s status
 
@@ -18,7 +18,7 @@ The project covers the repair workflow at one bike shop. Milestone 2 puts ticket
 - Input: Use an existing ticket ID and the next valid status.
 - Expected result: The ticket advances from Waiting to In progress to Ready for pickup to Picked up.
 - Verification: Run all three transitions and verify that each new status is shown on lookup.
-- Status: Planned
+- Status: Verified
 
 ### FR-03 Find a repair ticket
 
@@ -57,9 +57,9 @@ The project covers the repair workflow at one bike shop. Milestone 2 puts ticket
 ### QR-01 Reject invalid lookup inputs
 
 - Reason: A typo should have a clear outcome for staff.
-- Input: Pass a missing collection or a ticket ID below 1 to the lookup, or type a nonnumeric ID at the console.
+- Input: Pass a ticket ID below 1 to the collection lookup or type a nonnumeric ID at the console.
 - Expected result: The lookup rejects the invalid argument. The console shows a short explanation for an invalid ID.
-- Verification: Run T-08 and T-09 and try a nonnumeric console argument.
+- Verification: Run the invalid ID test and try a nonnumeric console argument.
 - Status: Verified for ID lookup
 
 ### QR-02 Keep baseline lookup work proportional to the number of tickets
