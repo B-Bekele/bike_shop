@@ -36,14 +36,13 @@ The project covers the repair workflow at one bike shop. Milestone 2 puts ticket
 - Verification: Compare the view of three tickets with a known expected order.
 - Status: Planned
 
-### FR-05 Take the next routine repair
+### FR-05 Start the next routine repair
 
-- Reason: Routine jobs should keep their intake order.
-- Input: Check in two routine repairs while no urgent work is waiting.
-- Expected result: The first routine ticket is offered first, followed by the second.
-- Verification: Take the next repair twice and check the returned IDs.
-- Status: Planned
-
+- Reason: Routine repairs should keep their intake order.
+- Input: Submit the ID of an existing waiting routine repair. Unknown or invalid IDs, urgent repairs, started jobs, and duplicate entries are rejected.
+- Expected result: The ticket joins the rear. Inspecting the front leaves it waiting. Starting removes the oldest eligible ticket and sets its shop record to In progress. With no eligible ticket, the workflow returns no result.
+- Verification: Submit four tickets and check their exact start order, status changes, and the empty result.
+- Status: Verified with sample tickets
 ### FR-06 Take urgent repairs before routine work
 
 - Reason: Urgent repairs need to be surfaced while preserving order for ties.
