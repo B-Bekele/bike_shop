@@ -12,9 +12,10 @@ With JDK 17 installed, run these commands in PowerShell from the project folder.
 javac -d out src/bikeshop/*.java
 java -cp out bikeshop.BikeRepairShop
 java -cp out bikeshop.BikeRepairShop 102
+java -cp out bikeshop.BikeRepairShop --queue
 ```
 
-The no-argument run demonstrates all six collection operations with sample tickets. Pass a positive ticket ID to run a lookup by itself. The sample data is recreated each time the program starts.
+The no-argument run demonstrates all six collection operations with sample tickets. Pass a positive ticket ID to run a lookup by itself. Use `--queue` to see waiting routine repairs start in arrival order. The sample data is recreated each time the program starts.
 
 ## Run the tests
 
@@ -26,4 +27,4 @@ javac -cp "out;$junit" -d out test/bikeshop/*.java
 java -jar $junit execute --class-path out --scan-class-path --disable-ansi-colors
 ```
 
-See the [class diagram](docs/domain-model.md), [requirements](docs/requirements.md), and [collection design and operation costs](docs/collection-design.md).
+See the [class diagram](docs/domain-model.md), [requirements](docs/requirements.md), [collection design and operation costs](docs/collection-design.md), and [routine repair queue](docs/routine-repair-queue.md).
