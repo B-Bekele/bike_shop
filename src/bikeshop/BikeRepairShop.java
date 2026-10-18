@@ -12,6 +12,10 @@ public class BikeRepairShop {
         }
 
         TicketCollection tickets = sampleTickets();
+        if (args.length == 1 && args[0].equals("--queue")) {
+            runQueueDemo(tickets);
+            return;
+        }
         if (args.length == 0) {
             runDemo(tickets);
             return;
@@ -63,6 +67,31 @@ public class BikeRepairShop {
         }
 
         printTicket(tickets, 102);
+    }
+
+    private static void runQueueDemo(TicketCollection tickets) {
+        Bike bike = tickets.findById(101).bike();
+        LocalDate date = LocalDate.of(2026, 10, 18);
+        ServiceCategory category = new ServiceCategory("Brakes");
+        tickets.add(new RepairTicket(107, bike, "Replace brake pads", date, category, false));
+        tickets.add(new RepairTicket(104, bike, "Tighten brake lever", date, category, false));
+
+        RoutineRepairQueue queue = new RoutineRepairQueue(tickets);
+        for (int id : new int[] {101, 103, 107, 104}) {
+            queue.enqueue(id);
+            System.out.println("Queued ticket #" + id);
+        }
+
+        System.out.println("Waiting in order: " + queue.waitingIds());
+        System.out.println("Waiting count: " + queue.size());
+        System.out.println("Next ticket: #" + queue.peek().id());
+
+        RepairTicket started;
+        while ((started = queue.startNext()) != null) {
+            RepairTicket record = tickets.findById(started.id());
+            System.out.println("Started ticket #" + record.id() + " | " + record.status());
+        }
+        System.out.println("No routine repairs waiting. Waiting count: " + queue.size());
     }
 
     private static void printTicket(TicketCollection tickets, int id) {
