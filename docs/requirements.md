@@ -22,19 +22,19 @@ The project covers the repair workflow at one bike shop. Milestone 2 puts ticket
 
 ### FR-03 Find a repair ticket
 
-- Reason: The front desk needs to answer status questions during customer calls.
-- Input: Enter a positive ticket ID or a bike tag.
-- Expected result: ID lookup returns the matching ticket or reports no match. Tag lookup will show all tickets with that tag.
-- Verification: Check a hit and a miss for each search mode. T-01 through T-07 cover ID lookup.
-- Status: ID lookup verified. tag lookup planned
+- Reason: The desk needs to answer status questions during customer calls.
+- Input: Enter a positive, unique ticket ID. Sequential search uses intake order. Binary search prepares a copy ordered by ID first.
+- Expected result: Both searches return the same ticket or show a clear not-found message. Ticket IDs are unique in the shop collection. Bike-tag lookup is planned separately.
+- Verification: Compare both algorithms on known tickets, a missing ID, empty data, and an intake list that is out of ID order.
+- Status: ID lookup verified. Tag lookup planned.
 
-### FR-04 Sort open and completed tickets by drop-off date
+### FR-04 Sort tickets for display
 
-- Reason: The shop needs to see older work first.
-- Input: Start with a list that includes different dates and at least two tickets with the same date.
-- Expected result: The view shows oldest dates first, with smaller ticket IDs first for ties.
-- Verification: Compare the view of three tickets with a known expected order.
-- Status: Planned
+- Reason: Staff can find older repairs first or view the list in ticket ID order.
+- Input: Choose oldest drop-off date first or ascending ticket ID. Equal dates are ordered by ascending ticket ID.
+- Expected result: Insertion sort and merge sort produce the same ordering. The stored intake list and queue keep their order.
+- Verification: Compare both algorithms on shuffled, sorted, reversed, and tied-date data, then check the original ticket and queue order.
+- Status: Verified with sample tickets.
 
 ### FR-05 Start the next routine repair
 
