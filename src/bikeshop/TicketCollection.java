@@ -78,16 +78,11 @@ final class TicketCollection {
         return count;
     }
 
-    private int indexOfId(int id) {
-        if (id < 1) {
-            throw new IllegalArgumentException("Ticket ID must be positive.");
-        }
+    RepairTicket[] snapshot() {
+        return Arrays.copyOf(tickets, size);
+    }
 
-        for (int i = 0; i < size; i++) {
-            if (tickets[i].id() == id) {
-                return i;
-            }
-        }
-        return -1;
+    private int indexOfId(int id) {
+        return TicketAlgorithms.indexOfId(tickets, size, id);
     }
 }
