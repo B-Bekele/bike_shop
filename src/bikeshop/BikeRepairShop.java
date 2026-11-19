@@ -1,10 +1,30 @@
 package bikeshop;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Comparator;
+import java.util.List;
 
 public class BikeRepairShop {
     public static void main(String[] args) {
         System.out.println("Bike Repair Shop Manager");
+
+        if (args.length == 2 && (args[0].equals("--search") || args[0].equals("--sort"))) {
+            try {
+                RepairTicket[] tickets = comparisonTickets().snapshot();
+                if (args[0].equals("--search")) {
+                    runSearchDemo(tickets, Integer.parseInt(args[1]));
+                } else {
+                    runSortDemo(tickets, args[1]);
+                }
+            } catch (NumberFormatException exception) {
+                System.out.println("Enter a positive whole-number ticket ID.");
+            } catch (IllegalArgumentException exception) {
+                System.out.println(exception.getMessage());
+            }
+            return;
+        }
 
         if (args.length > 1) {
             System.out.println("Enter one positive ticket ID.");
@@ -94,8 +114,61 @@ public class BikeRepairShop {
         System.out.println("No routine repairs waiting. Waiting count: " + queue.size());
     }
 
+    private static TicketCollection comparisonTickets() {
+        TicketCollection tickets = sampleTickets();
+        Bike bike = tickets.findById(101).bike();
+        ServiceCategory category = new ServiceCategory("Brakes");
+        tickets.add(new RepairTicket(107, bike, "Replace brake pads", LocalDate.of(2026, 11, 19),
+                category, false));
+        tickets.add(new RepairTicket(104, bike, "Adjust cable", LocalDate.of(2026, 10, 14),
+                category, false));
+        return tickets;
+    }
+
+    private static void runSearchDemo(RepairTicket[] tickets, int id) {
+        TicketAlgorithms.SearchResult sequential = TicketAlgorithms.sequentialSearch(tickets, id);
+        TicketAlgorithms.IdSearchView sorted = new TicketAlgorithms.IdSearchView(tickets);
+        TicketAlgorithms.SearchResult binary = sorted.find(id);
+
+        System.out.println("Binary search uses a copy sorted by ticket ID.");
+        System.out.println("Sequential search (" + sequential.comparisons() + " comparisons):");
+        printTicket(sequential.ticket(), id);
+        System.out.println("Binary search (" + binary.comparisons() + " comparisons):");
+        printTicket(binary.ticket(), id);
+        System.out.println("Sorted-copy preparation: " + sorted.preparationComparisons() + " comparisons.");
+        System.out.println("Results agree: " + (sequential.ticket() == binary.ticket()));
+    }
+
+    private static void runSortDemo(RepairTicket[] tickets, String criterion) {
+        Comparator<RepairTicket> order = switch (criterion) {
+            case "date" -> TicketAlgorithms.BY_DATE;
+            case "id" -> TicketAlgorithms.BY_ID;
+            default -> throw new IllegalArgumentException("Choose date or id for sorting.");
+        };
+        TicketAlgorithms.SortResult insertion = TicketAlgorithms.insertionSort(tickets, order);
+        TicketAlgorithms.SortResult merge = TicketAlgorithms.mergeSort(tickets, order);
+
+        System.out.println("Sort criterion: " + criterion);
+        System.out.println("Before: " + displayOrder(tickets));
+        System.out.println("Insertion sort: " + displayOrder(insertion.tickets()));
+        System.out.println("Merge sort: " + displayOrder(merge.tickets()));
+        System.out.println("Both sorts agree: " + Arrays.equals(insertion.tickets(), merge.tickets()));
+        System.out.println("Intake order after sorting: " + displayOrder(tickets));
+    }
+
+    private static List<String> displayOrder(RepairTicket[] tickets) {
+        List<String> labels = new ArrayList<>();
+        for (RepairTicket ticket : tickets) {
+            labels.add("#" + ticket.id() + " (" + ticket.dropOffDate() + ")");
+        }
+        return labels;
+    }
+
     private static void printTicket(TicketCollection tickets, int id) {
-        RepairTicket ticket = tickets.findById(id);
+        printTicket(tickets.findById(id), id);
+    }
+
+    private static void printTicket(RepairTicket ticket, int id) {
         if (ticket == null) {
             System.out.println("No ticket found for ID " + id + ".");
             return;
