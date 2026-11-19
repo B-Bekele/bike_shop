@@ -13,9 +13,23 @@ javac -d out src/bikeshop/*.java
 java -cp out bikeshop.BikeRepairShop
 java -cp out bikeshop.BikeRepairShop 102
 java -cp out bikeshop.BikeRepairShop --queue
+java -cp out bikeshop.BikeRepairShop --search 104
+java -cp out bikeshop.BikeRepairShop --search 999
+java -cp out bikeshop.BikeRepairShop --sort date
+java -cp out bikeshop.BikeRepairShop --sort id
 ```
 
 The no-argument run demonstrates all six collection operations with sample tickets. Pass a positive ticket ID to run a lookup by itself. Use `--queue` to see waiting routine repairs start in arrival order. The sample data is recreated each time the program starts.
+
+Use `--search` to compare sequential and binary lookup. Use `--sort date` or `--sort id` to compare insertion and merge sort on copies of the same ticket records.
+
+## Reproduce the performance experiment
+
+```powershell
+java -cp out bikeshop.TicketPerformance
+```
+
+The runner prints raw comparison counts. See the [search and sort notes](docs/search-and-sort.md) for the method, charts, and results.
 
 ## Run the tests
 
