@@ -36,6 +36,10 @@ public class BikeRepairShop {
             runQueueDemo(tickets);
             return;
         }
+        if (args.length == 1 && args[0].equals("--index")) {
+            runIndexDemo(tickets);
+            return;
+        }
         if (args.length == 0) {
             runDemo(tickets);
             return;
@@ -112,6 +116,36 @@ public class BikeRepairShop {
             System.out.println("Started ticket #" + record.id() + " | " + record.status());
         }
         System.out.println("No routine repairs waiting. Waiting count: " + queue.size());
+    }
+
+    private static void runIndexDemo(TicketCollection tickets) {
+        System.out.println("Indexed " + tickets.size() + " sample tickets.");
+        RepairTicket ticket = new RepairTicket(110, new Bike("B44", "City bike"),
+                "Adjust gears", LocalDate.of(2026, 11, 21), new ServiceCategory("Drivetrain"), false);
+
+        tickets.add(ticket);
+        System.out.println("Added ticket #110. Entries: " + tickets.size());
+        System.out.println("Contains #110: " + tickets.containsId(110));
+        printTicket(tickets, 110);
+
+        try {
+            tickets.add(ticket);
+        } catch (IllegalArgumentException exception) {
+            System.out.println("Duplicate #110 rejected. " + exception.getMessage());
+        }
+        printTicket(tickets, 999);
+
+        tickets.updateStatus(110, TicketStatus.IN_PROGRESS);
+        System.out.println("Updated #110 in both views: " + tickets.findById(110).status());
+        System.out.println("Same ticket through both lookups: "
+                + (tickets.findById(110) == tickets.findByIdSequential(110)));
+
+        tickets.remove(110);
+        System.out.println("Removed #110. Entries: " + tickets.size());
+        System.out.println("Contains #110 after removal: " + tickets.containsId(110));
+        System.out.println("Missing from both views: "
+                + (tickets.findById(110) == null && tickets.findByIdSequential(110) == null));
+        System.out.println("Intake order: " + displayOrder(tickets.snapshot()));
     }
 
     private static TicketCollection comparisonTickets() {

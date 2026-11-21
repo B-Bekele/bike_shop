@@ -1,22 +1,26 @@
 package bikeshop;
 
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 
 final class TicketCollection {
     private RepairTicket[] tickets = new RepairTicket[2];
+    private final Map<Integer, RepairTicket> byId = new HashMap<>();
     private int size;
 
     void add(RepairTicket ticket) {
         if (ticket == null) {
             throw new IllegalArgumentException("Ticket is required.");
         }
-        if (indexOfId(ticket.id()) >= 0) {
+        if (byId.containsKey(ticket.id())) {
             throw new IllegalArgumentException("Ticket ID already exists.");
         }
 
         if (size == tickets.length) {
             tickets = Arrays.copyOf(tickets, tickets.length * 2);
         }
+        byId.put(ticket.id(), ticket);
         tickets[size] = ticket;
         size++;
     }
@@ -32,7 +36,21 @@ final class TicketCollection {
         return tickets[index];
     }
 
+    boolean isEmpty() {
+        return byId.isEmpty();
+    }
+
+    boolean containsId(int id) {
+        requirePositiveId(id);
+        return byId.containsKey(id);
+    }
+
     RepairTicket findById(int id) {
+        requirePositiveId(id);
+        return byId.get(id);
+    }
+
+    RepairTicket findByIdSequential(int id) {
         int index = indexOfId(id);
         return index < 0 ? null : tickets[index];
     }
@@ -61,6 +79,7 @@ final class TicketCollection {
         System.arraycopy(tickets, index + 1, tickets, index, size - index - 1);
         size--;
         tickets[size] = null;
+        byId.remove(id);
         return removed;
     }
 
@@ -80,6 +99,12 @@ final class TicketCollection {
 
     RepairTicket[] snapshot() {
         return Arrays.copyOf(tickets, size);
+    }
+
+    private void requirePositiveId(int id) {
+        if (id < 1) {
+            throw new IllegalArgumentException("Ticket ID must be positive.");
+        }
     }
 
     private int indexOfId(int id) {
