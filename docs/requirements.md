@@ -22,11 +22,11 @@ The project covers the repair workflow at one bike shop. Milestone 2 puts ticket
 
 ### FR-03 Find a repair ticket
 
-- Reason: The desk needs to answer status questions during customer calls.
-- Input: Enter a positive, unique ticket ID. Sequential search uses intake order. Binary search prepares a copy ordered by ID first.
-- Expected result: Both searches return the same ticket or show a clear not-found message. Ticket IDs are unique in the shop collection. Bike-tag lookup is planned separately.
-- Verification: Compare both algorithms on known tickets, a missing ID, empty data, and an intake list that is out of ID order.
-- Status: ID lookup verified. Tag lookup planned.
+- Reason: The front desk needs a reliable way to answer status questions by ticket number.
+- Input: Use a positive, permanent ticket ID. The index maps each ID to the existing ticket in the intake collection.
+- Expected result: An ID returns one ticket or a clear not-found result. An add with an existing ID is rejected without replacing the record. A removed ID is absent from the index and the intake list. Status changes are visible through both views.
+- Verification: Check hits, misses, invalid and duplicate IDs, status updates, and removals against the intake list. Compare indexed and sequential lookup using the same IDs.
+- Status: Indexed ID lookup verified. Tag lookup planned.
 
 ### FR-04 Sort tickets for display
 
