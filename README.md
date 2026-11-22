@@ -14,6 +14,7 @@ java -cp out bikeshop.BikeRepairShop
 java -cp out bikeshop.BikeRepairShop 102
 java -cp out bikeshop.BikeRepairShop --queue
 java -cp out bikeshop.BikeRepairShop --index
+java -cp out bikeshop.BikeRepairShop --tree
 java -cp out bikeshop.BikeRepairShop --search 104
 java -cp out bikeshop.BikeRepairShop --search 999
 java -cp out bikeshop.BikeRepairShop --sort date
@@ -24,7 +25,9 @@ The no-argument run demonstrates all six collection operations with sample ticke
 
 Use `--search` to compare sequential and binary lookup. Use `--sort date` or `--sort id` to compare insertion and merge sort on copies of the same ticket records.
 
-## Reproduce the performance experiment
+Use `--tree` to view the ordered ticket tree, test a lookup, show all three traversals, and remove a ticket.
+
+## Reproduce the performance experiments
 
 ```powershell
 java -cp out bikeshop.TicketPerformance
@@ -39,6 +42,14 @@ java -cp out bikeshop.TicketLookupPerformance
 ```
 
 See the [ticket ID index notes](docs/ticket-id-index.md) for the measurement method, chart, and raw results.
+
+Compare unbalanced and median-first ticket trees.
+
+```powershell
+java -cp out bikeshop.TicketTreePerformance
+```
+
+See the [ordered ticket tree notes](docs/ordered-ticket-tree.md) for the design, chart, and raw counts.
 
 ## Run the tests
 

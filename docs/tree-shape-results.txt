@@ -1,0 +1,67 @@
+Bike Repair Shop Manager - Ticket tree comparison counts
+Height counts node levels. A single root has height 1.
+Search work counts one comparison per visited node. No timings were taken.
+Each row uses the same target across all three insertion orders for that size.
+A second run reproduced every value.
+
+size insertion_order height search target found comparisons
+25 ascending 25 lowest 2 true 1
+25 ascending 25 middle 26 true 13
+25 ascending 25 highest 50 true 25
+25 ascending 25 missing 25 false 13
+25 descending 25 lowest 2 true 25
+25 descending 25 middle 26 true 13
+25 descending 25 highest 50 true 1
+25 descending 25 missing 25 false 14
+25 balanced 5 lowest 2 true 5
+25 balanced 5 middle 26 true 1
+25 balanced 5 highest 50 true 4
+25 balanced 5 missing 25 false 4
+100 ascending 100 lowest 2 true 1
+100 ascending 100 middle 102 true 51
+100 ascending 100 highest 200 true 100
+100 ascending 100 missing 101 false 51
+100 descending 100 lowest 2 true 100
+100 descending 100 middle 102 true 50
+100 descending 100 highest 200 true 1
+100 descending 100 missing 101 false 51
+100 balanced 7 lowest 2 true 7
+100 balanced 7 middle 102 true 1
+100 balanced 7 highest 200 true 6
+100 balanced 7 missing 101 false 6
+250 ascending 250 lowest 2 true 1
+250 ascending 250 middle 252 true 126
+250 ascending 250 highest 500 true 250
+250 ascending 250 missing 251 false 126
+250 descending 250 lowest 2 true 250
+250 descending 250 middle 252 true 125
+250 descending 250 highest 500 true 1
+250 descending 250 missing 251 false 126
+250 balanced 8 lowest 2 true 8
+250 balanced 8 middle 252 true 1
+250 balanced 8 highest 500 true 7
+250 balanced 8 missing 251 false 7
+500 ascending 500 lowest 2 true 1
+500 ascending 500 middle 502 true 251
+500 ascending 500 highest 1000 true 500
+500 ascending 500 missing 501 false 251
+500 descending 500 lowest 2 true 500
+500 descending 500 middle 502 true 250
+500 descending 500 highest 1000 true 1
+500 descending 500 missing 501 false 251
+500 balanced 9 lowest 2 true 9
+500 balanced 9 middle 502 true 1
+500 balanced 9 highest 1000 true 8
+500 balanced 9 missing 501 false 8
+1000 ascending 1000 lowest 2 true 1
+1000 ascending 1000 middle 1002 true 501
+1000 ascending 1000 highest 2000 true 1000
+1000 ascending 1000 missing 1001 false 501
+1000 descending 1000 lowest 2 true 1000
+1000 descending 1000 middle 1002 true 500
+1000 descending 1000 highest 2000 true 1
+1000 descending 1000 missing 1001 false 501
+1000 balanced 10 lowest 2 true 10
+1000 balanced 10 middle 1002 true 1
+1000 balanced 10 highest 2000 true 9
+1000 balanced 10 missing 1001 false 9
