@@ -40,6 +40,10 @@ public class BikeRepairShop {
             runIndexDemo(tickets);
             return;
         }
+        if (args.length == 1 && args[0].equals("--tree")) {
+            runTreeDemo(tickets);
+            return;
+        }
         if (args.length == 0) {
             runDemo(tickets);
             return;
@@ -116,6 +120,39 @@ public class BikeRepairShop {
             System.out.println("Started ticket #" + record.id() + " | " + record.status());
         }
         System.out.println("No routine repairs waiting. Waiting count: " + queue.size());
+    }
+
+    private static void runTreeDemo(TicketCollection tickets) {
+        Bike bike = tickets.findById(101).bike();
+        ServiceCategory category = new ServiceCategory("Brakes");
+        LocalDate date = LocalDate.of(2026, 11, 22);
+        for (int id : new int[] {105, 107, 104, 106}) {
+            tickets.add(new RepairTicket(id, bike, "Check brakes", date, category, false));
+        }
+
+        TicketTree tree = TicketTree.from(tickets);
+        System.out.println("Inserted tickets from intake: " + ticketIds(Arrays.asList(tickets.snapshot())));
+        System.out.println("Nodes: " + tree.size() + ", height: " + tree.height());
+        printTicket(tree.search(104).ticket(), 104);
+        printTicket(tree.search(999).ticket(), 999);
+        System.out.println("Duplicate #104 accepted: " + tree.insert(tickets.findById(104)));
+
+        System.out.println("Preorder: " + ticketIds(tree.preorder()));
+        System.out.println("Inorder: " + ticketIds(tree.inorder()));
+        System.out.println("Postorder: " + ticketIds(tree.postorder()));
+        System.out.println("Lowest and highest IDs: " + tree.minimum().id() + ", " + tree.maximum().id());
+
+        tickets.remove(105);
+        tree.remove(105);
+        TicketTree reopened = TicketTree.from(tickets);
+        System.out.println("After removing #105: " + ticketIds(tree.inorder()));
+        System.out.println("Removed from tree and shop index: "
+                + (!tree.contains(105) && !tickets.containsId(105)));
+        System.out.println("Reopened view agrees: " + tree.inorder().equals(reopened.inorder()));
+    }
+
+    private static List<Integer> ticketIds(List<RepairTicket> tickets) {
+        return tickets.stream().map(RepairTicket::id).toList();
     }
 
     private static void runIndexDemo(TicketCollection tickets) {
