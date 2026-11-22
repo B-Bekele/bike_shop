@@ -51,6 +51,14 @@ The project covers the repair workflow at one bike shop. Milestone 2 puts ticket
 - Verification: Take the next repair three times and check the returned IDs.
 - Status: Planned
 
+### FR-07 Browse the ordered ticket tree
+
+- Reason: The shop can inspect tickets by ID and see how the records are organized.
+- Input: Open the tree view to insert the current intake records by their positive, permanent IDs. Smaller IDs go left and larger IDs go right.
+- Expected result: Duplicate IDs leave the tree unchanged. A missing ID returns no record. Inorder lists IDs from lowest to highest. The view shows all three traversals, node count, height, and ID bounds. A reopened view includes additions and excludes removals from the intake collection.
+- Verification: Check a seven-ticket tree, all traversal orders, height, duplicate and missing IDs, the three removal cases, and consistency with live ticket status and the reopened view.
+- Status: Verified with sample tickets.
+
 ## Quality and technical requirements
 
 ### QR-01 Reject invalid lookup inputs
