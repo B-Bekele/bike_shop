@@ -43,13 +43,13 @@ The project covers the repair workflow at one bike shop. Milestone 2 puts ticket
 - Expected result: The ticket joins the rear. Inspecting the front leaves it waiting. Starting removes the oldest eligible ticket and sets its shop record to In progress. With no eligible ticket, the workflow returns no result.
 - Verification: Submit four tickets and check their exact start order, status changes, and the empty result.
 - Status: Verified with sample tickets
-### FR-06 Take urgent repairs before routine work
+### FR-06 Start urgent repairs before routine work
 
-- Reason: Urgent repairs need to be surfaced while preserving order for ties.
-- Input: Check in a routine repair and then two urgent repairs.
-- Expected result: The two urgent tickets are offered in intake order, followed by the routine ticket.
-- Verification: Take the next repair three times and check the returned IDs.
-- Status: Planned
+- Reason: The shop should start the most urgent jobs first and give tied jobs a fair turn.
+- Input: Submit a waiting urgent ticket with an urgency and promised date. The order is safety-critical, same-day, then time-sensitive. Earlier promised dates win within a level. Earlier submissions win an exact tie.
+- Expected result: Peek leaves the job waiting. Start takes the next urgent job or the oldest routine job if there is no urgent work. The original ticket changes to In progress. A priority change removes and reinserts the entry with its original place among ties. Cancel removes the entry and leaves the ticket waiting. If both queues are empty, there is no next repair.
+- Verification: Use seven tickets with mixed and equal priorities, then check reprioritization, cancellation, shared status, routine fallback, and the empty result.
+- Status: Verified with sample tickets.
 
 ### FR-07 Browse the ordered ticket tree
 
