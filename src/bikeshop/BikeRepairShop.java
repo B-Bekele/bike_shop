@@ -44,6 +44,10 @@ public class BikeRepairShop {
             runTreeDemo(tickets);
             return;
         }
+        if (args.length == 1 && args[0].equals("--priority")) {
+            runPriorityDemo(tickets);
+            return;
+        }
         if (args.length == 0) {
             runDemo(tickets);
             return;
@@ -120,6 +124,54 @@ public class BikeRepairShop {
             System.out.println("Started ticket #" + record.id() + " | " + record.status());
         }
         System.out.println("No routine repairs waiting. Waiting count: " + queue.size());
+    }
+
+    private static void runPriorityDemo(TicketCollection tickets) {
+        RepairScheduler scheduler = new RepairScheduler(tickets);
+        scheduler.submitRoutine(101);
+
+        LocalDate date = LocalDate.of(2026, 12, 1);
+        PriorityEntry.Urgency sooner = PriorityEntry.Urgency.TIME_SENSITIVE;
+        PriorityEntry.Urgency today = PriorityEntry.Urgency.SAME_DAY;
+        PriorityEntry.Urgency safety = PriorityEntry.Urgency.SAFETY_CRITICAL;
+        submitPriorityTicket(tickets, scheduler, 201, sooner, date);
+        System.out.println("First root: #" + scheduler.peekNext().id());
+        submitPriorityTicket(tickets, scheduler, 202, today, date.plusDays(1));
+        submitPriorityTicket(tickets, scheduler, 203, safety, date.plusDays(3));
+        System.out.println("Root after safety-critical insertion: #" + scheduler.peekNext().id());
+        submitPriorityTicket(tickets, scheduler, 204, safety, date.plusDays(1));
+        submitPriorityTicket(tickets, scheduler, 205, today, date.plusDays(1));
+        submitPriorityTicket(tickets, scheduler, 206, sooner, date.plusDays(1));
+        submitPriorityTicket(tickets, scheduler, 207, safety, date.plusDays(1));
+        submitPriorityTicket(tickets, scheduler, 208, sooner, date.plusDays(2));
+
+        System.out.println("Canceled #208: " + scheduler.cancelUrgent(208));
+        scheduler.changePriority(206, safety, date);
+        System.out.println("Next after reprioritizing #206: #" + scheduler.peekNext().id());
+        System.out.println("Urgent pending: " + scheduler.pendingUrgent().size());
+        System.out.println("Heap before starting: " + urgentHeapIds(scheduler));
+        System.out.println("Started #" + scheduler.startNext().id() + " | " + tickets.findById(206).status());
+        System.out.println("Heap after root removal: " + urgentHeapIds(scheduler));
+
+        RepairTicket started;
+        while ((started = scheduler.startNext()) != null) {
+            System.out.println("Started #" + started.id() + " | " + started.status());
+        }
+        System.out.println("Urgent pending: " + scheduler.pendingUrgent().size());
+        System.out.println("No repair waiting: " + (scheduler.peekNext() == null));
+    }
+
+    private static void submitPriorityTicket(TicketCollection tickets, RepairScheduler scheduler,
+            int id, PriorityEntry.Urgency urgency, LocalDate promisedBy) {
+        Bike bike = tickets.findById(101).bike();
+        tickets.add(new RepairTicket(id, bike, "Check repair", LocalDate.of(2026, 12, 1),
+                new ServiceCategory("General"), true));
+        scheduler.submitUrgent(id, urgency, promisedBy);
+        System.out.println("Submitted #" + id + " | " + urgency + " | promised " + promisedBy);
+    }
+
+    private static List<Integer> urgentHeapIds(RepairScheduler scheduler) {
+        return scheduler.pendingUrgent().stream().map(entry -> entry.ticket().id()).toList();
     }
 
     private static void runTreeDemo(TicketCollection tickets) {

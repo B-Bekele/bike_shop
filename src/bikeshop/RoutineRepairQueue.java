@@ -35,19 +35,24 @@ final class RoutineRepairQueue {
     }
 
     RepairTicket peek() {
-        return isEmpty() ? null : front.ticket;
+        while (!isEmpty()) {
+            RepairTicket ticket = front.ticket;
+            // A removed ticket's ID may have been reused for a different record.
+            if (tickets.findById(ticket.id()) == ticket && canStart(ticket)) {
+                return ticket;
+            }
+            dequeue();
+        }
+        return null;
     }
 
     RepairTicket startNext() {
-        while (!isEmpty()) {
-            RepairTicket ticket = dequeue();
-            // A removed ticket's ID may have been reused for a different record.
-            if (tickets.findById(ticket.id()) == ticket && canStart(ticket)) {
-                ticket.advanceTo(TicketStatus.IN_PROGRESS);
-                return ticket;
-            }
+        RepairTicket ticket = peek();
+        if (ticket != null) {
+            dequeue();
+            ticket.advanceTo(TicketStatus.IN_PROGRESS);
         }
-        return null;
+        return ticket;
     }
 
     int size() {
