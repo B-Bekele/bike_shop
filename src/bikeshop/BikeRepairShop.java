@@ -10,6 +10,11 @@ public class BikeRepairShop {
     public static void main(String[] args) {
         System.out.println("Bike Repair Shop Manager");
 
+        if (args.length > 0 && args[0].equals("--graph")) {
+            runGraphDemo(sampleTickets().findById(101), args);
+            return;
+        }
+
         if (args.length == 2 && (args[0].equals("--search") || args[0].equals("--sort"))) {
             try {
                 RepairTicket[] tickets = comparisonTickets().snapshot();
@@ -77,6 +82,62 @@ public class BikeRepairShop {
         tickets.updateStatus(102, TicketStatus.IN_PROGRESS);
         tickets.updateStatus(102, TicketStatus.READY_FOR_PICKUP);
         return tickets;
+    }
+
+    private static void runGraphDemo(RepairTicket ticket, String[] args) {
+        if (args.length != 1 && args.length != 3) {
+            System.out.println("Use --graph or --graph followed by two step IDs.");
+            return;
+        }
+
+        RepairStepGraph steps = ticket.repairSteps();
+        String[] names = {"Inspect wheel", "Replace tube", "Reinstall wheel", "Adjust brakes",
+            "Check gears", "Test ride", "Clean frame"};
+        for (int i = 0; i < names.length; i++) {
+            steps.addStep(i + 1, names[i]);
+        }
+        int[][] links = {{1, 2}, {2, 3}, {3, 4}, {3, 5}, {4, 6}, {5, 6}};
+        for (int[] link : links) {
+            ticket.addDependency(link[0], link[1]);
+        }
+
+        System.out.println("Repair steps for ticket #" + ticket.id() + " | " + ticket.issue());
+        System.out.println(steps.stepCount() + " steps, " + steps.edgeCount() + " dependencies.");
+        for (int id : steps.stepIds()) {
+            System.out.println(id + ". " + steps.stepName(id) + " -> " + steps.neighbors(id));
+        }
+
+        try {
+            int start = args.length == 3 ? Integer.parseInt(args[1]) : 1;
+            int end = args.length == 3 ? Integer.parseInt(args[2]) : 6;
+            List<Integer> path = steps.shortestPath(start, end);
+            System.out.println("Neighbors of " + start + ": " + steps.neighbors(start));
+            System.out.println("BFS from " + start + ": " + steps.breadthFirst(start));
+            System.out.println("DFS from " + start + ": " + steps.depthFirst(start));
+            printPath(start, end, path);
+        } catch (NumberFormatException exception) {
+            System.out.println("Use whole-number step IDs.");
+            return;
+        } catch (IllegalArgumentException exception) {
+            System.out.println(exception.getMessage());
+            return;
+        }
+
+        printPath(1, 7, steps.shortestPath(1, 7));
+        steps.renameStep(3, "Reinstall rear wheel");
+        System.out.println("Renamed step 3 to " + steps.stepName(3) + ". Links: " + steps.neighbors(3));
+        steps.removeStep(4);
+        System.out.println("After removing step 4: " + steps.stepCount() + " steps, "
+                + steps.edgeCount() + " dependencies.");
+        printPath(1, 6, steps.shortestPath(1, 6));
+    }
+
+    private static void printPath(int start, int end, List<Integer> path) {
+        if (path.isEmpty()) {
+            System.out.println("No path from " + start + " to " + end + ".");
+        } else {
+            System.out.println("Shortest path from " + start + " to " + end + ": " + path);
+        }
     }
 
     private static void runDemo(TicketCollection tickets) {

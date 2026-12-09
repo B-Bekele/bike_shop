@@ -3,7 +3,6 @@ package bikeshop;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -76,7 +75,9 @@ final class RepairStepGraph {
     }
 
     boolean containsEdge(int from, int to) {
-        return requireStep(from).dependents.contains(to);
+        Step source = requireStep(from);
+        requireStep(to);
+        return source.dependents.contains(to);
     }
 
     boolean removeEdge(int from, int to) {
@@ -103,6 +104,61 @@ final class RepairStepGraph {
 
     boolean isEmpty() {
         return steps.isEmpty();
+    }
+
+    List<Integer> breadthFirst(int start) {
+        return new ArrayList<>(breadthFirstParents(start).keySet());
+    }
+
+    // A step enters the map when queued so a second branch cannot queue it again.
+    private Map<Integer, Integer> breadthFirstParents(int start) {
+        requireStep(start);
+        Map<Integer, Integer> parents = new LinkedHashMap<>();
+        ArrayDeque<Integer> waiting = new ArrayDeque<>();
+        parents.put(start, null);
+        waiting.addLast(start);
+        while (!waiting.isEmpty()) {
+            int current = waiting.removeFirst();
+            for (int next : steps.get(current).dependents) {
+                if (!parents.containsKey(next)) {
+                    parents.put(next, current);
+                    waiting.addLast(next);
+                }
+            }
+        }
+        return parents;
+    }
+
+    List<Integer> depthFirst(int start) {
+        requireStep(start);
+        List<Integer> order = new ArrayList<>();
+        depthFirst(start, new HashSet<>(), order);
+        return order;
+    }
+
+    private void depthFirst(int current, Set<Integer> visited, List<Integer> order) {
+        visited.add(current);
+        order.add(current);
+        for (int next : steps.get(current).dependents) {
+            if (!visited.contains(next)) {
+                depthFirst(next, visited, order);
+            }
+        }
+    }
+
+    // Empty means there is no directed path between two existing steps.
+    List<Integer> shortestPath(int start, int end) {
+        requireStep(end);
+        Map<Integer, Integer> parents = breadthFirstParents(start);
+        if (!parents.containsKey(end)) {
+            return List.of();
+        }
+        List<Integer> path = new ArrayList<>();
+        for (Integer id = end; id != null; id = parents.get(id)) {
+            path.add(id);
+        }
+        Collections.reverse(path);
+        return path;
     }
 
     private Step requireStep(int id) {

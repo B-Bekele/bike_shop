@@ -10,6 +10,7 @@ final class RepairTicket {
     private final ServiceCategory category;
     private final boolean urgent;
     private TicketStatus status;
+    private RepairStepGraph repairSteps;
 
     RepairTicket(int id, Bike bike, String issue, LocalDate dropOffDate,
             ServiceCategory category, boolean urgent) {
@@ -58,6 +59,24 @@ final class RepairTicket {
 
     TicketStatus status() {
         return status;
+    }
+
+    RepairStepGraph repairSteps() {
+        if (repairSteps == null) {
+            repairSteps = new RepairStepGraph();
+        }
+        return repairSteps;
+    }
+
+    boolean addDependency(int prerequisite, int dependent) {
+        RepairStepGraph steps = repairSteps();
+        if (steps.containsEdge(prerequisite, dependent)) {
+            return false;
+        }
+        if (!steps.shortestPath(dependent, prerequisite).isEmpty()) {
+            throw new IllegalArgumentException("A repair dependency cannot form a cycle.");
+        }
+        return steps.addEdge(prerequisite, dependent);
     }
 
     void advanceTo(TicketStatus next) {
