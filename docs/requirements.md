@@ -46,6 +46,12 @@ Open the tree from the current shop records. The tree uses stable ticket IDs, ig
 
 Check a seven-ticket tree, all traversal orders, removal cases, and one refreshed view. Verified.
 
+### FR-08 Trace repair dependencies
+
+A ticket can show which steps depend on one another and trace the shortest dependency chain by number of links. Each step has a permanent positive ID and an editable name. An arrow goes from a prerequisite to its dependent. Links have no weights. Reject missing endpoints, self-links, and circular dependencies on a ticket. Repeating a step ID or a link leaves the plan unchanged. Show a clear message when no path exists.
+
+Check the seven-step repair demo, both traversal orders, a path and a miss, and the results after renaming or removing a step.
+
 ## Technical checks
 
 - **QR-01 Invalid input.** Invalid IDs and nonnumeric console input should produce a clear error without changing a ticket. Check both cases. Verified for lookup.

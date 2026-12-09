@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="400" viewBox="0 0 840 400" role="img" aria-labelledby="title description">
+  <title id="title">Repair dependencies for ticket 101</title>
+  <desc id="description">Inspect the wheel, then replace the tube and reinstall the wheel. Adjust brakes and check gears before a test ride. Cleaning the frame is independent.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#253248"/>
+    </marker>
+  </defs>
+  <rect width="840" height="400" fill="white"/>
+  <g fill="#152238" font-family="Arial, sans-serif">
+    <text x="420" y="34" text-anchor="middle" font-size="22">Repair dependencies for ticket #101</text>
+    <text x="420" y="374" text-anchor="middle" font-size="16">An arrow points from a prerequisite to the step that needs it.</text>
+  </g>
+  <g fill="#edf3f9" stroke="#8093ab" stroke-width="1.5">
+    <rect x="40" y="166" width="140" height="48" rx="5"/>
+    <rect x="210" y="166" width="140" height="48" rx="5"/>
+    <rect x="380" y="166" width="145" height="48" rx="5"/>
+    <rect x="562" y="92" width="138" height="48" rx="5"/>
+    <rect x="562" y="240" width="138" height="48" rx="5"/>
+    <rect x="728" y="166" width="88" height="48" rx="5"/>
+    <rect x="380" y="292" width="145" height="48" rx="5"/>
+  </g>
+  <g stroke="#253248" stroke-width="1.7" fill="none" marker-end="url(#arrow)">
+    <path d="M180 190 H207"/>
+    <path d="M350 190 H377"/>
+    <path d="M525 190 H542 V116 H559"/>
+    <path d="M525 190 H542 V264 H559"/>
+    <path d="M700 116 H714 V184 H725"/>
+    <path d="M700 264 H714 V196 H725"/>
+  </g>
+  <g fill="#152238" font-family="Arial, sans-serif" font-size="15" text-anchor="middle">
+    <text x="110" y="195">1. Inspect wheel</text>
+    <text x="280" y="195">2. Replace tube</text>
+    <text x="452" y="195">3. Reinstall wheel</text>
+    <text x="631" y="121">4. Adjust brakes</text>
+    <text x="631" y="269">5. Check gears</text>
+    <text x="772" y="195">6. Test ride</text>
+    <text x="452" y="321">7. Clean frame</text>
+  </g>
+</svg>
