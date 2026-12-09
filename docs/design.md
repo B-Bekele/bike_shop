@@ -95,4 +95,38 @@ The tree is built from the intake list when the view opens. Each node holds a ti
 
 Preorder visits the parent first, inorder lists tickets by ID, and postorder visits the parent after its branches. Insert, search, and remove follow paths of length at most h, the height. In a balanced tree h is O(log n), and in a chain it is O(n). Height and traversal visit every node with O(h) stack space. The tree uses O(n) nodes and a traversal can return O(n) tickets. To remove a node with two children, use the smallest ticket from its right branch. The map stays useful for individual lookups. The tree is for the ordered view.
 
+## Repair step graph
+
+[Diagram for ticket #101](repair-dependencies.svg)
+
+Each ticket owns its plan, and the shop still looks up the ticket by its ticket ID. The graph maps permanent step IDs to names and lists of outgoing links. Each list is an insertion-ordered set. A name edit keeps the ID and links in place. Adding a step starts it with no links. Removing a step removes every link touching it. Removing a ticket drops its plan from shop lookup, and a replacement ticket starts with an empty plan. There is no second copy of the plan to keep in sync.
+
+Edges point from prerequisite to dependent and carry no weights. Duplicates leave the graph unchanged. Missing endpoints and self-links raise an error. A ticket also refuses circular dependencies. The graph traversal still handles cycles safely, which the tests check directly. The edge count counts each directed link once. A path shows one chain of dependencies. Where two branches meet, the later step still needs all its prerequisites.
+
+Both searches read neighbors in link insertion order.
+
+```text
+BFS(start)
+    Record start as discovered with no parent and put it in the queue.
+    While the queue has a step, take the front step.
+    For each undiscovered neighbor, record its parent and put it in the queue.
+    Return discovery order.
+
+DFS(start)
+    Mark the step visited and add it to the result.
+    For each unvisited neighbor, repeat DFS on that neighbor.
+    Return the accumulated order.
+
+SHORTEST PATH(start, end)
+    Run BFS to get the parents.
+    If end has no entry, return no path.
+    Follow the parents back from end, then reverse the list.
+```
+
+With V steps and E links, the adjacency list uses O(V + E) space. A matrix would reserve O(V²) space and scan an entire row for each visited step. Adding a step or checking, adding, or removing a raw graph link takes expected O(1) with the hash collections. Adding a ticket dependency also checks for a return path in O(V + E). Listing neighbors takes O(out-degree) to copy them. Removing a step takes expected O(V) because the graph checks every remaining neighbor set and drops the outgoing set at once.
+
+BFS, DFS, and shortest path each take O(V + E) time in the worst case. They visit only the reachable part of the graph. The visited data, queue or recursion stack, and result each take up to O(V) space. The recursive DFS can run out of stack on a very long chain. Dense graphs increase edge work and storage. An undirected representation would store each edge at both ends and count it once.
+
+The ticket tree gives an ID-sorted view and follows a single hierarchy. The graph adds a set of links per step and can lead to the same step through several branches. It belongs on the ticket for dependency questions. The tree remains useful for browsing the tickets in ID order.
+
 [Benchmark runs and charts](benchmarks.md)

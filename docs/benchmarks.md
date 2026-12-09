@@ -33,3 +33,11 @@ Run `java -cp out bikeshop.RepairPriorityPerformance`. At 25, 100, 250, 500, and
 At 1,000 shuffled tickets the heap averaged 17,253 comparisons for the full workload. The list took 500,499. A list can append without comparing anything, but it scans to find the next repair every time. Heap insertion took more work when low priority came first, because more entries moved up. Peek needed no heap comparisons. The counts show ordering work and do not give wall-clock speed.
 
 [Raw workloads and averages](benchmarks/priority-queue-results.txt) · [Priority chart](benchmarks/priority-queue-comparison.png)
+
+## Repair dependencies
+
+Run `java -cp out bikeshop.RepairGraphPerformance`. At 40, 80, 160, 320, and 640 steps, the sparse graph links each step to the next one. The denser graph links each step to up to the next quarter of the graph. Both searches start at step 1 and visit every step. After one warm-up batch per search and graph, the runner alternates which search goes first and records five batches of 60 traversals each. Graph creation stays outside the timed section.
+
+At 640 steps the sparse graph had 639 links. BFS averaged 40.2 microseconds and DFS averaged 35.5. The denser graph had 89,520 links and the averages rose to 722.7 and 711.9 microseconds. Both algorithms had more neighbors to examine. Some sparse and mid-size trials varied, so the run gives a better picture of the effect of density than of which search is faster.
+
+[Raw timings](benchmarks/repair-graph-results.txt) · [Traversal chart](benchmarks/repair-graph-comparison.png)

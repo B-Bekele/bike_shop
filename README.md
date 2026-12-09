@@ -12,9 +12,12 @@ Use Java 17. From the project folder in PowerShell:
 javac -d out src/bikeshop/*.java
 java -cp out bikeshop.BikeRepairShop
 java -cp out bikeshop.BikeRepairShop --priority
+java -cp out bikeshop.BikeRepairShop --graph 3 6
 ```
 
 Run with a ticket ID for a lookup. Other demos are `--queue`, `--index`, `--tree`, `--search 104`, and `--sort date` (or `--sort id`).
+
+The graph demo shows the repair steps on ticket #101. Run `--graph` on its own or give it a start and end step ID, such as 3 and 6.
 
 ## Run the tests
 
